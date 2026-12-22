@@ -153,7 +153,7 @@ of morphisms `W` is such that
 - `W` satisfies the solution set condition as `I`,
 then, there exists a model category structure on `C` with `W` as weak equivalences,
 `I.rlp.llp` as cofibrations and `(I.rlp.llp ⊓ W).rlp` as fibrations. -/
-@[instance_reducible]
+@[instance_reducible, expose]
 def smithTheorem (I : MorphismProperty C)
     [CategoryWithCofibrations C] [CategoryWithFibrations C] [CategoryWithWeakEquivalences C]
     [IsLocallyPresentable.{w} C] [MorphismProperty.IsSmall.{w} I]
