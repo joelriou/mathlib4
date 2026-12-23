@@ -62,6 +62,7 @@ end ObjectProperty
 
 namespace MorphismProperty
 
+@[expose]
 def solutionSetCondition (P : MorphismProperty C) : MorphismProperty C :=
   (ObjectProperty.solutionSetCondition.{w} P.objectPropertyArrow).toMorphismProperty
 
@@ -92,6 +93,12 @@ lemma exists_fac {Y₁ Y₂ : C} {g : Y₁ ⟶ Y₂}
   exact ⟨_, _, _, hZ, a, b, fac⟩
 
 end solutionSetCondition
+
+lemma solutionSetCondition_eq_top
+    {P : MorphismProperty C} (hP : SolutionSetCondition.{w} P.objectPropertyArrow.ι) :
+    solutionSetCondition.{w} P = ⊤ :=
+  (objectPropertyArrowOrderIso C).injective
+    (ObjectProperty.solutionSetCondition_eq_top hP)
 
 end MorphismProperty
 
