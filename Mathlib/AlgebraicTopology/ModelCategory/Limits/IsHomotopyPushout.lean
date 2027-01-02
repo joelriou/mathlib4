@@ -14,6 +14,26 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 /-!
 # Homotopy pushout squares
 
+Given morphisms forming a square, we introduce a predicate `IsHomotopyPushout`
+in order to say that it is a homotopy pushout square. We favour this terminology
+over "homotopy cocartesian squares" so as to be consistent with the name `IsPushout`
+which is used for pushout squares (i.e. cocartesian squares). A square
+is a homotopy pushout square if the corresponding pushout cocone is homotopy colimit
+(see the file `Mathlib/AlgebraicTopology/ModelCategory/Limits/IsHomotopyColimit.lean`).
+
+We introduce typeclasses which assert that homotopy pushout squares behave well
+with respect to compositions of square and we show that these hold in all model categories.
+In an arbitrary model categorie `C`, we show that a pushout square of the form
+```
+X₁ ⟶ X₂
+ |   |
+ v   v
+X₃ ⟶ X₄
+```
+is a homotopy pushout square if `X₁` is cofibrant and both `X₁ ⟶ X₂` and `X₁ ⟶ X₃`
+are cofibrations: the reason is that these assumptions mean that the diagram
+`X₃ ⟵ X₁ ⟶ X₂` is cofibrant in the category `WalkingSpan ⥤ C`.
+
 -/
 
 public section

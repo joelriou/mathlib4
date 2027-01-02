@@ -7,7 +7,7 @@ module
 
 public import Mathlib.CategoryTheory.Localization.Predicate
 
-/-! Properties of morphisms that exactly the inverted morphisms in the localized category
+/-! # Properties of morphisms that exactly the inverted morphisms in the localized category
 
 If `W : MorphismProperty C`, we introduce a typeclass `W.IsIsoIff` expressing
 that `W` is precisely the class of morphisms which become isomorphisms

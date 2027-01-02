@@ -11,17 +11,18 @@ public import Mathlib.AlgebraicTopology.ModelCategory.QuillenAdjunction
 /-!
 # `colimConstAdj` is a Quillen adjunction
 
+Let `J` be a category and `C` be a model category. Assume that colimits of
+shape `J` exist in `C` and that the projective model structre on `J ⥤ C` exists.
+In this file, we show that the adunction `colimConstAdj : colim ⊣ Functor.const J`
+between the categories `J ⥤ C` and `C` is a Quillen adjunction.
+
 -/
 
 public section
 
 open CategoryTheory Limits
 
-namespace HomotopicalAlgebra
-
-namespace FunctorCategory
-
-namespace projectiveModelStructure
+namespace HomotopicalAlgebra.FunctorCategory.projectiveModelStructure
 
 variable {J C : Type*} [Category* J] [Category* C]
   [ModelCategory C] [HasProjectiveModelStructure J C]
@@ -51,8 +52,4 @@ instance : (colim (J := J) (C := C)).PreservesCofibrations :=
 instance : (colim (J := J) (C := C)).PreservesTrivialCofibrations :=
   colimConstAdj.preservesTrivialCofibrations
 
-end projectiveModelStructure
-
-end FunctorCategory
-
-end HomotopicalAlgebra
+end HomotopicalAlgebra.FunctorCategory.projectiveModelStructure

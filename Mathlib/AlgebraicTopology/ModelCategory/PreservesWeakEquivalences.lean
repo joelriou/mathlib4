@@ -10,6 +10,20 @@ public import Mathlib.AlgebraicTopology.ModelCategory.BrownLemma
 /-!
 # Functors which preserves cofibrations, weak equivalences or fibrations
 
+We introduce typeclasses `PreservesWeakEquivalences`, `PreservesCofibrations`
+`PreservesTrivialCofibrations`, `PreservesFibrations` and `PreservesTrivialFibrations`
+for functors between categories equipped with notions of weak equivalences,
+cofibrations and fibrations.
+
+We also show that in the context of model categories, a functor which
+preserves trivial cofibrations sends weak equivalences between cofibrant
+objects to weak equivalences (typeclass `PreservesWeakEquivalencesBetweenCofibrant`),
+and we also show the dual result that a functor which preserves trivial
+fibrations sends weak equivalences between fibrant objects to weak equivalences
+(typeclass `PreservesWeakEquivalencesBetweenFibrant`).
+See the file `Mathlib/AlgebraicTopology/ModelCategory/DerivedFunctor` for applications
+to left or right derived functors.
+
 -/
 
 public section

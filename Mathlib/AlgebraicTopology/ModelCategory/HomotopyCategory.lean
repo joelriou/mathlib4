@@ -20,7 +20,6 @@ We introduce an abbreviation `HasHomotopyCategory.{w} C` for
 of a choice of a homotopy category for `C`. This given homotopy category
 can be accessed as `HomotopyCategory C`.
 
-
 -/
 
 public section

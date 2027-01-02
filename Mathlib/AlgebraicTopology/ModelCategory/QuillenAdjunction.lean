@@ -12,6 +12,12 @@ public import Mathlib.CategoryTheory.LiftingProperties.WeakFactorizationSystem
 /-!
 # Quillen adjunction
 
+Let `adj : F ⊣ G` be an adjunction between model categories. We show
+that `F` preserves trivial cofibrations iff `G` preserves fibrations, and
+that `G` preserves trivial fibrations iff `F` preserves cofibrations.
+We introduce a typeclass `Adjunction.IsQuillen` to express that all these
+conditions are satisfied.
+
 ## References
 
 * {cite "Quillen1967"}[Daniel G. Quillen, Homotopical algebra]

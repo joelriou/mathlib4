@@ -128,7 +128,7 @@ instance {F₁ F₂ G₁ G₂ : J ⥤ C} (i : F₁ ⟶ F₂) (p : G₁ ⟶ G₂)
 end
 
 variable {J C} in
-instance [ModelCategory C] {F₁ F₂ G₁ G₂ : J ⥤ C} (i : F₁ ⟶ F₂) (p : G₁ ⟶ G₂) [hi : Cofibration i]
+instance [ModelCategory C] {F₁ F₂ G₁ G₂ : J ⥤ C} (i : F₁ ⟶ F₂) (p : G₁ ⟶ G₂) [Cofibration i]
     [Fibration p] [WeakEquivalence p] :
     HasLiftingProperty i p := inferInstance
 

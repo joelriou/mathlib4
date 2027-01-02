@@ -9,7 +9,12 @@ public import Mathlib.AlgebraicTopology.ModelCategory.FunctorCategory.Projective
 public import Mathlib.AlgebraicTopology.ModelCategory.IsCofibrant
 
 /-!
-# ...
+# The projective model structure on `WidePushoutShape T ⥤ C`
+
+Let `C` be a model category. In this file, we show that for any type `T`,
+the projective model structure on `WidePushoutShape T ⥤ C` exists.
+This is an important step in the study of homotopy pushout squares in
+general model categories.
 
 -/
 

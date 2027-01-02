@@ -28,7 +28,9 @@ isomorphism in the homotopy category of `C`.
 These definitions only depend on the notion of weak equivalences in `C`.
 If `C` is a model category, we show that `HasHomotopyColimitsOfShape J C`
 holds if `C` has colimits of shape `J` and that the projective
-model structure on `J ⥤ C` exists.
+model structure on `J ⥤ C` exists. In that case, colimit cocone of
+cofibrant functors (for the projective model structure on `J ⥤ C`)
+are homotopy colimit.
 
 -/
 
