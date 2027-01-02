@@ -136,6 +136,11 @@ variable {J' : Type*} [Category* J'] [HasHomotopyColimitsOfShape J' C]
 
 open Functor
 
+/-- Assuming `G : J' ⥤ J` is an equivalence of categories which induces
+an equivalence `G'` on the homotopy categories of `J ⥤ C` and `J' ⥤ C`,
+this is the natural transformation which shows that homotopy colimits
+of diagrams `J ⥤ C` can be computed using homotopy colimits of diagrams `J' ⥤ C`,
+see `whiskerNatIso`. -/
 noncomputable def whiskerCounit :
     L₂ ⋙ G' ⋙ homotopyColimitFunctor L₁ L₂' ⟶ colim ⋙ L₁ :=
   (associator _ _ _).inv ≫ whiskerRight iso.hom _ ≫ (associator _ _ _).hom ≫
@@ -157,6 +162,10 @@ instance :
       (Iso.refl _)]
   infer_instance
 
+/-- Assuming `G : J' ⥤ J` is an equivalence of categories which induces
+an equivalence `G'` on the homotopy categories of `J ⥤ C` and `J' ⥤ C`,
+this is a natural isomorphisms which shows that homotopy colimits
+of diagrams `J ⥤ C` can be computed using homotopy colimits of diagrams `J' ⥤ C`. -/
 noncomputable def whiskerNatIso :
     G' ⋙ homotopyColimitFunctor L₁ L₂' ≅ homotopyColimitFunctor L₁ L₂ :=
   leftDerivedNatIso _ _ (whiskerCounit L₁ iso)
@@ -169,6 +178,9 @@ lemma whiskerNatIso_hom_app_comp (F : J ⥤ C) :
       (homotopyColimitFunctorCounit L₁ L₂').app (G ⋙ F) ≫ L₁.map (colimit.pre F G) := by
   simp [whiskerNatIso, whiskerCounit]
 
+/-- The isomorphism of arrows which allows to show that homotopy colimit cocones
+are preserved by the precomposition with an equivalence of categories,
+see `IsHomotopyColimit.whisker`. -/
 noncomputable def whiskerArrowIso {F : J ⥤ C} (c : Cocone F) :
     Arrow.mk ((homotopyColimitFunctorCounit L₁ L₂').app (G ⋙ F) ≫
       L₁.map (colimit.desc (G ⋙ F) (c.whisker G))) ≅
@@ -355,17 +367,23 @@ section
 
 variable {J' : Type*} [Category* J'] [HasHomotopyColimitsOfShape J' C]
 
-open Localization MorphismProperty Functor HasHomotopyColimitsOfShape in
+open Functor HasHomotopyColimitsOfShape in
 attribute [local instance] HasHomotopyCategory.standard in
-lemma whisker [(weakEquivalences C).RespectsIso]
-    (hc : IsHomotopyColimit c) (G : J' ⥤ J) [G.IsEquivalence] :
-    IsHomotopyColimit (c.whisker G) := by
+variable (c) in
+lemma whisker_iff [(weakEquivalences C).RespectsIso]
+    (G : J' ⥤ J) [G.IsEquivalence] :
+    IsHomotopyColimit (c.whisker G) ↔ IsHomotopyColimit c := by
   let L₁ : C ⥤ _ := toHomotopyCategory
   let L₂ := (whiskeringLeft _ _ C).obj G ⋙ toHomotopyCategory
   let iso : L₂ ⋙ 𝟭 _ ≅ (whiskeringLeft J' J C).obj G ⋙ toHomotopyCategory :=
     L₂.rightUnitor.symm
-  exact iff'.2 (((isomorphisms _).arrow_mk_iso_iff (whiskerArrowIso L₁ iso c)).2
-    ((iff L₁ L₂).1 hc))
+  rw [iff L₁ L₂, iff']
+  exact (MorphismProperty.isomorphisms _).arrow_mk_iso_iff (whiskerArrowIso L₁ iso c)
+
+lemma whisker [(weakEquivalences C).RespectsIso]
+    (hc : IsHomotopyColimit c) (G : J' ⥤ J) [G.IsEquivalence] :
+    IsHomotopyColimit (c.whisker G) := by
+  rwa [whisker_iff]
 
 end
 
